@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@layer components {
+    @keyframes marqueeScroll {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+}
+
+@layer base {
+    button {
+        cursor: pointer;
+    }
+
+    /* Visible keyboard focus for every interactive element,
+       including inputs that use `outline-none` */
+    :focus-visible {
+        outline: 2px solid #16a34a !important;
+        outline-offset: 2px !important;
+        border-radius: 2px;
+    }
+
+    /* Respect the OS "reduce motion" setting: stop the marquee,
+       spinners and hover transitions from animating */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
