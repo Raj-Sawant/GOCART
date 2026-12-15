@@ -1,0 +1,105 @@
+'use client'
+import { assets, categories, dummyStoreData } from "@/assets/assets"
+import Image from "next/image"
+import { useState } from "react"
+import { toast } from "react-hot-toast"
+import { useDispatch } from "react-redux"
+import { addProduct } from "@/lib/features/product/productSlice"
+
+export default function StoreAddProduct() {
+
+    const dispatch = useDispatch()
+
+    const [images, setImages] = useState({ 1: null, 2: null, 3: null, 4: null })
+    const [productInfo, setProductInfo] = useState({
+        name: "",
+        description: "",
+        mrp: 0,
+        price: 0,
+        category: "",
+    })
+    const [loading, setLoading] = useState(false)
+
+
+    const onChangeHandler = (e) => {
+        setProductInfo({ ...productInfo, [e.target.name]: e.target.value })
+    }
+
+    const onSubmitHandler = async (e) => {
+        e.preventDefault()
+        // Logic to add a product
+
+        const uploadedImages = Object.values(images).filter(Boolean).map((file) => URL.createObjectURL(file))
+
+        dispatch(addProduct({
+            id: `prod_${Date.now()}`,
+            name: productInfo.name,
+            description: productInfo.description,
+            mrp: Number(productInfo.mrp),
+            price: Number(productInfo.price),
+            images: uploadedImages.length ? uploadedImages : [assets.product_img1],
+            category: productInfo.category,
+            storeId: "seller_1",
+            inStock: true,
+            store: dummyStoreData,
+            rating: [],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        }))
+
+        setProductInfo({ name: "", description: "", mrp: 0, price: 0, category: "" })
+        setImages({ 1: null, 2: null, 3: null, 4: null })
+
+        return `${productInfo.name} is now live in your catalog`
+    }
+
+
+    return (
+        <form onSubmit={e => toast.promise(onSubmitHandler(e), { loading: "Adding Product..." })} className="text-slate-500 mb-28">
+            <h1 className="text-2xl">Add New <span className="text-slate-800 font-medium">Products</span></h1>
+            <p className="mt-7" id="product-images-label">Product Images</p>
+
+            <div aria-labelledby="product-images-label" className="flex gap-3 mt-4">
+                {Object.keys(images).map((key) => (
+                    <label key={key} htmlFor={`images${key}`} className="cursor-pointer">
+                        <Image width={300} height={300} className='h-15 w-auto border border-slate-200 rounded cursor-pointer' src={images[key] ? URL.createObjectURL(images[key]) : assets.upload_area} alt="" />
+                        <input aria-label={`Product image ${key}`} type="file" accept='image/*' id={`images${key}`} onChange={e => setImages({ ...images, [key]: e.target.files[0] })} hidden />
+                    </label>
+                ))}
+            </div>
+
+            <label htmlFor="product-name" className="flex flex-col gap-2 my-6 ">
+                Name
+                <input id="product-name" type="text" name="name" onChange={onChangeHandler} value={productInfo.name} placeholder="Enter product name" className="w-full max-w-sm p-2 px-4 outline-none border border-slate-200 rounded" required />
+            </label>
+
+            <label htmlFor="product-description" className="flex flex-col gap-2 my-6 ">
+                Description
+                <textarea id="product-description" name="description" onChange={onChangeHandler} value={productInfo.description} placeholder="Enter product description" rows={5} className="w-full max-w-sm p-2 px-4 outline-none border border-slate-200 rounded resize-none" required />
+            </label>
+
+            <div className="flex gap-5">
+                <label htmlFor="product-mrp" className="flex flex-col gap-2 ">
+                    Actual Price (₹)
+                    <input id="product-mrp" aria-label="Actual price in rupees" type="number" name="mrp" onChange={onChangeHandler} value={productInfo.mrp} placeholder="0" className="w-full max-w-45 p-2 px-4 outline-none border border-slate-200 rounded resize-none" required />
+                </label>
+                <label htmlFor="product-price" className="flex flex-col gap-2 ">
+                    Offer Price (₹)
+                    <input id="product-price" aria-label="Offer price in rupees" type="number" name="price" onChange={onChangeHandler} value={productInfo.price} placeholder="0" className="w-full max-w-45 p-2 px-4 outline-none border border-slate-200 rounded resize-none" required />
+                </label>
+            </div>
+
+                <label htmlFor="product-category" className="flex flex-col gap-2 my-6">
+                    Category
+                    <select id="product-category" onChange={e => setProductInfo({ ...productInfo, category: e.target.value })} value={productInfo.category} className="w-full max-w-sm p-2 px-4 outline-none border border-slate-200 rounded" required>
+                    <option value="">Select a category</option>
+                    {categories.map((category) => (
+                        <option key={category} value={category}>{category}</option>
+                    ))}
+                </select>
+            </label>
+
+            <button type="submit" disabled={loading} className="bg-slate-800 text-white px-6 mt-7 py-2 hover:bg-slate-900 rounded transition">Add Product</button>
+        </form>
+    )
+}

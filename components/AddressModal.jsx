@@ -2,8 +2,10 @@
 import { XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "react-hot-toast"
+import { useDispatch } from "react-redux"
+import { addAddress } from "@/lib/features/address/addressSlice"
 
-const AddressModal = ({ setShowAddressModal }) => {
+const AddressModal = ({ setShowAddressModal, onSaved }) => {
 
     const [address, setAddress] = useState({
         name: '',
@@ -25,9 +27,14 @@ const AddressModal = ({ setShowAddressModal }) => {
         })
     }
 
+    const dispatch = useDispatch();
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
+        const savedAddress = { ...address, id: `addr_${Date.now()}`, createdAt: new Date().toISOString() }
+        dispatch(addAddress(savedAddress))
+        onSaved?.(savedAddress)
         setShowAddressModal(false)
     }
 

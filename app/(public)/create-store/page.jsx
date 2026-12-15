@@ -37,7 +37,10 @@ export default function CreateStore() {
         e.preventDefault()
         // Logic to submit the store details
 
-
+        setAlreadySubmitted(true)
+        setStatus('pending')
+        setMessage('Your store application has been submitted and is under review. You will get an email once admin verifies your store.')
+        return 'Application submitted'
     }
 
     useEffect(() => {
