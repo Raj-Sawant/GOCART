@@ -9,6 +9,59 @@
             transform: translateX(-50%);
         }
     }
+
+    /* cart badge pops whenever the item count changes */
+    @keyframes badgePop {
+        0% {
+            transform: scale(0.4);
+        }
+        60% {
+            transform: scale(1.35);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* payment success check springs in */
+    @keyframes successPop {
+        0% {
+            transform: scale(0.2);
+            opacity: 0;
+        }
+        70% {
+            transform: scale(1.15);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* declined card feedback */
+    @keyframes shake {
+        0%, 100% {
+            transform: translateX(0);
+        }
+        25% {
+            transform: translateX(-6px);
+        }
+        75% {
+            transform: translateX(6px);
+        }
+    }
+
+    @keyframes rowIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }
 
 @layer base {

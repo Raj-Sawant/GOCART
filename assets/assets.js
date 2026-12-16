@@ -85,26 +85,49 @@ const makeProduct = (id, name, description, mrp, price, images, category, rating
 });
 
 export const productDummyData = [
-    makeProduct("prod_1", "Modern table lamp", "A sleek LED table lamp with three brightness modes and a warm ambient glow. Perfect for study desks and bedside tables, built from high-quality matte materials.", 1499, 899, [product_img1], "Home & Kitchen", 2, daysAgo(2)),
-    makeProduct("prod_2", "boAt Aavante Bar 1700D soundbar", "120W 2.1 channel soundbar with wired subwoofer, Bluetooth 5.3, HDMI ARC and multiple EQ modes. A best-seller home theatre upgrade.", 7990, 5499, [product_img2], "Audio", 6, daysAgo(3)),
-    makeProduct("prod_3", "Noise ColorFit Pro 5 smartwatch", "1.85-inch AMOLED display, Bluetooth calling, Spo2 and 24x7 heart-rate tracking, 100+ sports modes and 7-day battery life.", 4999, 3499, [product_img3], "Wearables", 4, daysAgo(4)),
-    makeProduct("prod_4", "boAt Rockerz 550 over-ear headphones", "50mm dynamic drivers, 20 hours of playback, plush protein leather cushions and physical noise isolation for deep bass.", 3990, 1999, [product_img4], "Audio", 6, daysAgo(5)),
-    makeProduct("prod_5", "Fire-Bolt Phoenix smartwatch", "Fitique enabled round dial with calling, AI voice assistant, 120 sports modes and a bright 1.39-inch display.", 3999, 2199, [product_img5], "Wearables", 4, daysAgo(6)),
-    makeProduct("prod_6", "TP-Link Tapo Wi-Fi security camera", "1080p Full HD with night vision, motion detection alerts, two-way audio and free cloud clips. Works with Alexa and Google Home.", 2999, 1899, [product_img6], "Smart Home", 4, daysAgo(7)),
-    makeProduct("prod_7", "Stylus pen for iPad and tablets", "Tilt-sensitive passive stylus with palm rejection, magnetic cap and 10-hour continuous draw time. No pairing needed.", 8999, 5999, [product_img7], "Mobiles & Accessories", 2, daysAgo(8)),
-    makeProduct("prod_8", "5.1 channel home theatre speaker system", "Surround sound speaker set with Bluetooth, USB, FM and AUX inputs. Room-filling 80W RMS output for movies and parties.", 25990, 18999, [product_img13], "Audio", 6, daysAgo(9)),
-    makeProduct("prod_9", "TWS earbuds with ANC", "Active noise cancellation up to 32dB, 40ms low-latency gaming mode, IPX5 sweat resistance and a 50-hour case battery.", 4999, 2999, [product_img9], "Audio", 6, daysAgo(10)),
-    makeProduct("prod_10", "Premium titanium smartwatch", "Sapphire-coated always-on display, metallic body, built-in GPS and comprehensive health tracking with 14-day battery.", 24999, 19499, [product_img10], "Wearables", 6, daysAgo(11)),
-    makeProduct("prod_11", "RGB gaming mouse", "7200 DPI optical sensor, 8 programmable buttons, honeycomb shell and 16.8 million colour RGB lighting zones.", 1799, 999, [product_img11], "Computers & Accessories", 2, daysAgo(12)),
-    makeProduct("prod_12", "Robot vacuum cleaner with app control", "LiDAR navigation, 2700Pa suction, mopping module and scheduled cleaning from the companion app. Auto-recharge dock included.", 24999, 14999, [product_img12], "Smart Home", 6, daysAgo(13)),
-    makeProduct("prod_13", "65W GaN USB-C fast charger", "Three-port GaN charger that powers a laptop and two phones together, with adaptive heat control and a braided cable.", 1999, 1299, [product_img14], "Mobiles & Accessories", 2, daysAgo(14)),
-    makeProduct("prod_14", "Bluetooth party speaker 40W", "IPX6 outdoor-proof party speaker with RGB light show, TWS pairing, karaoke mic input and 12-hour playback.", 4999, 2999, [product_img15], "Audio", 4, daysAgo(15)),
-    makeProduct("prod_15", "Fitness tracker band", "Slim tracker with heart-rate and sleep monitoring, 30+ workout modes and a curved AMOLED screen with 10-day battery.", 1999, 1199, [product_img16], "Wearables", 2, daysAgo(16)),
-    makeProduct("prod_16", "Smart LED bulb 9W (pack of 2)", "16 million colours and warm-to-cool white, voice control via Alexa and Google Assistant, scenes and schedules in the app.", 999, 649, [product_img8], "Smart Home", 4, daysAgo(17), false),
-    makeProduct("prod_17", "Bluetooth neckband earphones", "10-minute charge gives 10 hours of play, magnetic earbuds, IPX5 rating and deep bass-tuned 10mm drivers.", 1299, 799, [product_img4], "Audio", 2, daysAgo(18)),
-    makeProduct("prod_18", "Smart Wi-Fi plug 16A", "Turn heavy appliances like geysers and ACs smart. Set timers, monitor energy use and control everything from your phone.", 1499, 999, [product_img2], "Smart Home", 2, daysAgo(19)),
-    makeProduct("prod_19", "Gaming headset with mic", "7.1 surround sound, noise-cancelling boom mic, breathable memory-foam ear cushions and RGB accents.", 2599, 1699, [product_img9], "Computers & Accessories", 4, daysAgo(20)),
-    makeProduct("prod_20", "Kids smartwatch with GPS tracker", "4G SIM support, live location sharing, geofencing alerts, SOS button and a battery that lasts the school day.", 2499, 1599, [product_img3], "Toys & Games", 2, daysAgo(21)),
+    // ── Audio ───────────────────────────────────────────────────────────
+    makeProduct("prod_1", "Modern table lamp", "A sleek LED table lamp with three brightness modes and warm ambient glow. Perfect for study desks and bedside tables.", 1499, 899, [product_img1], "Home & Kitchen", 2, daysAgo(2)),
+    makeProduct("prod_2", "boAt Aavante Bar 1700D soundbar", "120W 2.1 channel soundbar, Bluetooth 5.3, HDMI ARC, wired subwoofer and multiple EQ modes. Best-seller home theatre upgrade.", 7990, 5499, [product_img2], "Audio", 6, daysAgo(3)),
+    makeProduct("prod_4", "boAt Rockerz 550 over-ear headphones", "50mm dynamic drivers, 20 hours playback, plush protein leather cushions and deep bass isolation.", 3990, 1999, [product_img4], "Audio", 6, daysAgo(5)),
+    makeProduct("prod_8", "5.1 channel home theatre system", "Surround sound with Bluetooth, USB, FM and AUX. Room-filling 80W RMS for movies and parties.", 25990, 18999, [product_img13], "Audio", 6, daysAgo(9)),
+    makeProduct("prod_9", "TWS earbuds with ANC", "Active noise cancellation 32dB, 40ms low-latency gaming mode, IPX5, 50-hour case battery.", 4999, 2999, [product_img9], "Audio", 6, daysAgo(10)),
+    makeProduct("prod_14", "Bluetooth party speaker 40W", "IPX6 outdoor speaker with RGB light show, TWS pairing, karaoke mic input and 12-hour playback.", 4999, 2999, [product_img15], "Audio", 4, daysAgo(15)),
+    makeProduct("prod_17", "Bluetooth neckband earphones", "10-minute charge gives 10 hours play, magnetic earbuds, IPX5, deep bass 10mm drivers.", 1299, 799, [product_img4], "Audio", 2, daysAgo(18)),
+    makeProduct("prod_21", "soundcore Space Q45 headphones", "Adaptive ANC, 50-hour battery, LDAC Hi-Res audio and app-based EQ tuning.", 8999, 5999, [product_img9], "Audio", 4, daysAgo(22)),
+    makeProduct("prod_22", "Mivi Fort S100 soundbar", "100W soundbar with Dolby Digital, optical and coaxial in, and a wireless subwoofer.", 11999, 7499, [product_img2], "Audio", 4, daysAgo(25)),
+
+    // ── Wearables ───────────────────────────────────────────────────────
+    makeProduct("prod_3", "Noise ColorFit Pro 5 smartwatch", "1.85-inch AMOLED, Bluetooth calling, SpO2, 100+ sports modes, 7-day battery.", 4999, 3499, [product_img3], "Wearables", 4, daysAgo(4)),
+    makeProduct("prod_5", "Fire-Bolt Phoenix smartwatch", "AI voice assistant, 120 sports modes, 1.39-inch display.", 3999, 2199, [product_img5], "Wearables", 4, daysAgo(6)),
+    makeProduct("prod_10", "Premium titanium smartwatch", "Sapphire display, metallic body, built-in GPS, 14-day battery, comprehensive health tracking.", 24999, 19499, [product_img10], "Wearables", 6, daysAgo(11)),
+    makeProduct("prod_15", "Fitness tracker band", "AMOLED screen, heart-rate + sleep monitoring, 30+ workout modes, 10-day battery.", 1999, 1199, [product_img16], "Wearables", 2, daysAgo(16)),
+    makeProduct("prod_23", "OnePlus Watch 2 replica", "RTOS + Wear OS dual stack, 100-hour battery, 110 workout modes and 24x7 health metrics.", 9999, 7499, [product_img3], "Wearables", 4, daysAgo(26)),
+    makeProduct("prod_24", "Samsung Galaxy Fit 3 band", "Slim aluminium band with 1.6-inch AMOLED, auto workout detection and 13-day battery.", 5299, 3999, [product_img5], "Wearables", 2, daysAgo(29)),
+
+    // ── Mobiles & Accessories ───────────────────────────────────────────
+    makeProduct("prod_7", "Stylus pen for iPad and tablets", "Tilt-sensitive, palm rejection, magnetic cap, 10-hour draw time. No pairing needed.", 8999, 5999, [product_img7], "Mobiles & Accessories", 2, daysAgo(8)),
+    makeProduct("prod_13", "65W GaN USB-C fast charger", "Three-port GaN, charges laptop + two phones simultaneously, braided cable.", 1999, 1299, [product_img14], "Mobiles & Accessories", 2, daysAgo(14)),
+    makeProduct("prod_25", "Spigen slim phone case (iPhone 15)", "Military-grade drop protection, raised bezels, precise cutouts. Available for iPhone 14/15/15 Pro.", 999, 699, [product_img7], "Mobiles & Accessories", 2, daysAgo(31)),
+    makeProduct("prod_26", "MagSafe wireless charger 15W", "Qi2 certified 15W pad with smart charging management and a soft braided cable.", 2499, 1799, [product_img14], "Mobiles & Accessories", 4, daysAgo(33)),
+
+    // ── Computers & Accessories ─────────────────────────────────────────
+    makeProduct("prod_11", "RGB gaming mouse", "7200 DPI optical sensor, 8 programmable buttons, honeycomb shell, RGB.", 1799, 999, [product_img11], "Computers & Accessories", 2, daysAgo(12)),
+    makeProduct("prod_19", "Gaming headset with mic", "7.1 surround sound, noise-cancelling boom mic, memory-foam cushions, RGB.", 2599, 1699, [product_img9], "Computers & Accessories", 4, daysAgo(20)),
+    makeProduct("prod_27", "HyperX Alloy Origins keyboard", "Red linear switches, aircraft-grade aluminium body, per-key RGB, N-key rollover.", 7499, 5499, [product_img11], "Computers & Accessories", 4, daysAgo(35)),
+    makeProduct("prod_28", "27-inch IPS monitor 165Hz", "2K QHD IPS panel, 165Hz, 1ms MPRT, HDR400, USB-C 65W PD.", 22999, 17999, [product_img13], "Computers & Accessories", 2, daysAgo(37)),
+
+    // ── Smart Home ──────────────────────────────────────────────────────
+    makeProduct("prod_6", "TP-Link Tapo security camera", "1080p Full HD, night vision, motion alerts, two-way audio, Alexa and Google compatible.", 2999, 1899, [product_img6], "Smart Home", 4, daysAgo(7)),
+    makeProduct("prod_12", "Robot vacuum cleaner with app control", "LiDAR nav, 2700Pa suction, mopping module, auto-recharge, scheduled cleaning.", 24999, 14999, [product_img12], "Smart Home", 6, daysAgo(13)),
+    makeProduct("prod_16", "Smart LED bulb 9W (pack of 2)", "16M colours, warm-to-cool white, voice control, scenes and schedules in app.", 999, 649, [product_img8], "Smart Home", 4, daysAgo(17), false),
+    makeProduct("prod_18", "Smart Wi-Fi plug 16A", "Turn ACs and geysers smart. Set timers, monitor energy, control from phone.", 1499, 999, [product_img2], "Smart Home", 2, daysAgo(19)),
+    makeProduct("prod_29", "Echo Dot 5th Gen style speaker", "360° sound, voice assistant built in, can be used as a Zigbee hub for other smart devices.", 4499, 2999, [product_img2], "Smart Home", 4, daysAgo(39)),
+
+    // ── Home & Kitchen ──────────────────────────────────────────────────
+    makeProduct("prod_30", "Cold-press juicer 200W", "Slow masticating cold-press juicer extracts 92% juice with zero froth and minimal heat.", 7999, 5499, [product_img1], "Home & Kitchen", 2, daysAgo(41)),
+
+    // ── Toys & Games ────────────────────────────────────────────────────
+    makeProduct("prod_20", "Kids smartwatch with GPS tracker", "4G SIM, live location, geofencing alerts, SOS button, school-day battery.", 2499, 1599, [product_img3], "Toys & Games", 2, daysAgo(21)),
 ];
 
 export const ourSpecsData = [

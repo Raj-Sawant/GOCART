@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
                     Skip to content
                 </a>
                 <StoreProvider>
-                    <Toaster />
+                    <Toaster position="top-right" toastOptions={{ ariaLive: 'polite' }} />
                     {children}
                 </StoreProvider>
             </body>
