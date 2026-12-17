@@ -47,7 +47,7 @@ const RatingModal = ({ ratingModal, setRatingModal }) => {
             onKeyDown={(e) => e.key === 'Escape' && setRatingModal(null)}
             className='fixed inset-0 z-120 flex items-center justify-center bg-black/40 px-6'
         >
-            <div className='bg-white p-8 rounded-lg shadow-lg w-96 relative'>
+            <div className='bg-white w-full max-w-sm rounded-lg shadow-lg p-6 sm:p-8 relative'>
                 <button onClick={() => setRatingModal(null)} type="button" aria-label="Close rating dialog" className='absolute top-3 right-3 text-gray-500 hover:text-gray-700'>
                     <XIcon size={20} aria-hidden="true" />
                 </button>

@@ -15,7 +15,7 @@ const Newsletter = () => {
     }
 
     return (
-        <div className='flex flex-col items-center mx-4 my-36'>
+        <div className='flex flex-col items-center mx-4 my-16 sm:my-36'>
             <Title title="Join Newsletter" description="Subscribe to get exclusive deals, new arrivals, and insider updates delivered straight to your inbox every week." visibleButton={false} />
             <form onSubmit={(e) => toast.promise(handleSubmit(e), { loading: 'Subscribing…' })} className='flex bg-slate-100 text-sm p-1 rounded-full w-full max-w-xl my-10 border-2 border-white ring ring-slate-200'>
                 <input aria-label='Email address' className='flex-1 pl-5 outline-none' type="email" placeholder='Enter your email address' value={email} onChange={(e) => setEmail(e.target.value)} required />

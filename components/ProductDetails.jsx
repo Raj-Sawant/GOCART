@@ -36,7 +36,7 @@ const ProductDetails = ({ product }) => {
                         </button>
                     ))}
                 </div>
-                <div className="flex justify-center items-center h-100 sm:size-113 bg-slate-100 rounded-lg ">
+                <div className="flex justify-center items-center h-100 sm:size-113 w-full max-w-full bg-slate-100 rounded-lg ">
                     <Image src={mainImage} alt={product.name} width={250} height={250} />
                 </div>
             </div>

@@ -89,7 +89,9 @@ const OrderItem = ({ order }) => {
             {/* Mobile */}
             <tr className="md:hidden">
                 <td colSpan={5}>
-                    <p>{order.address.name}, {order.address.street}</p>
+                    <p className="font-medium text-slate-600">{currency}{order.total.toLocaleString('en-IN')} · {order.paymentMethod === 'STRIPE' ? 'Paid by card' : 'Cash on delivery'}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Placed on {new Date(order.createdAt).toDateString()}</p>
+                    <p className="mt-3">{order.address.name}, {order.address.street}</p>
                     <p>{order.address.city}, {order.address.state}, {order.address.zip}, {order.address.country}</p>
                     <p>{order.address.phone}</p>
                     <br />

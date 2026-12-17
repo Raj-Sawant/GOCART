@@ -28,8 +28,8 @@ const AdminSidebar = () => {
                 {
                     sidebarLinks.map((link, index) => (
                         <Link key={index} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} className={`relative flex items-center gap-3 text-slate-500 hover:bg-slate-50 p-2.5 transition ${pathname === link.href && 'bg-slate-100 sm:text-slate-600'}`}>
-                            <link.icon size={18} aria-hidden="true" className="sm:ml-5" />
-                            <p className="max-sm:hidden">{link.name}</p>
+                            <link.icon size={18} aria-hidden="true" className="ml-2 sm:ml-5 shrink-0" />
+                            <p className='text-xs sm:text-sm truncate'>{link.name}</p>
                             {pathname === link.href && <span aria-hidden="true" className="absolute bg-green-500 right-0 top-1.5 bottom-1.5 w-1 sm:w-1.5 rounded-l"></span>}
                         </Link>
                     ))

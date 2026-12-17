@@ -59,9 +59,9 @@ export default function StoreAddProduct() {
             <h1 className="text-2xl">Add New <span className="text-slate-800 font-medium">Products</span></h1>
             <p className="mt-7" id="product-images-label">Product Images</p>
 
-            <div aria-labelledby="product-images-label" className="flex gap-3 mt-4">
+            <div aria-labelledby="product-images-label" className="flex gap-3 mt-4 overflow-x-auto pb-1">
                 {Object.keys(images).map((key) => (
-                    <label key={key} htmlFor={`images${key}`} className="cursor-pointer">
+                    <label key={key} htmlFor={`images${key}`} className="cursor-pointer shrink-0">
                         <Image width={300} height={300} className='h-15 w-auto border border-slate-200 rounded cursor-pointer' src={images[key] ? URL.createObjectURL(images[key]) : assets.upload_area} alt="" />
                         <input aria-label={`Product image ${key}`} type="file" accept='image/*' id={`images${key}`} onChange={e => setImages({ ...images, [key]: e.target.files[0] })} hidden />
                     </label>

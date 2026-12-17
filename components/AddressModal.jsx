@@ -49,7 +49,7 @@ const AddressModal = ({ setShowAddressModal, onSaved }) => {
             aria-modal="true"
             aria-labelledby="address-modal-title"
             onKeyDown={(e) => e.key === 'Escape' && setShowAddressModal(false)}
-            className="fixed inset-0 z-50 bg-white/60 backdrop-blur h-screen flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-white/60 backdrop-blur h-screen overflow-y-auto py-8 flex items-center justify-center px-4"
         >
             <div className="flex flex-col gap-5 text-slate-700 w-full max-w-sm mx-6">
                 <h2 id="address-modal-title" className="text-3xl ">Add New <span className="font-semibold">Address</span></h2>

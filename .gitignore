@@ -44,3 +44,6 @@ next-env.d.ts
 
 # unrelated project accidentally placed inside this workspace
 /ECC/
+
+# ECC-generated IDE harness config (regenerate with: node ECC/scripts/install-apply.js)
+/.claude/
