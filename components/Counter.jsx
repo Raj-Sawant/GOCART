@@ -17,10 +17,10 @@ const Counter = ({ productId }) => {
     }
 
     return (
-        <div role="group" aria-label="Quantity" className="inline-flex items-center gap-1 sm:gap-3 px-3 py-1 rounded border border-slate-200 max-sm:text-sm text-slate-600">
-            <button onClick={removeFromCartHandler} type="button" aria-label="Decrease quantity" className="p-1 select-none">-</button>
-            <p aria-live="polite" className="p-1">{cartItems[productId]}</p>
-            <button onClick={addToCartHandler} type="button" aria-label="Increase quantity" className="p-1 select-none">+</button>
+        <div role="group" aria-label="Quantity" className="inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1 rounded-xl border border-[var(--border)] text-sm text-[var(--text)] bg-[var(--surface)]">
+            <button onClick={removeFromCartHandler} type="button" aria-label="Decrease quantity" className="btn size-7 rounded-lg text-lg font-medium hover:bg-slate-100 select-none">-</button>
+            <span aria-live="polite" className="odometer-up w-6 text-center font-semibold tabular-nums">{cartItems[productId]}</span>
+            <button onClick={addToCartHandler} type="button" aria-label="Increase quantity" className="btn size-7 rounded-lg text-lg font-medium hover:bg-green-100 hover:text-green-700 select-none">+</button>
         </div>
     )
 }

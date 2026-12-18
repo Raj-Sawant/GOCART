@@ -1,96 +1,230 @@
 @import "tailwindcss";
 
-@layer components {
-    @keyframes marqueeScroll {
-        0% {
-            transform: translateX(0%);
-        }
-        100% {
-            transform: translateX(-50%);
-        }
-    }
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   Palette: warm neutral base, forest green accent, slate type.
+   Every colour in the UI should trace back to one of these.              */
+:root {
+    /* Surface & background */
+    --bg:        #F7F5F2;        /* warm off-white */
+    --surface:   #FFFFFF;
+    --surface-2: #F2F0ED;        /* slightly darker card bg */
+    --border:    #E4E0DB;        /* warm warm-gray */
 
-    /* cart badge pops whenever the item count changes */
-    @keyframes badgePop {
-        0% {
-            transform: scale(0.4);
-        }
-        60% {
-            transform: scale(1.35);
-        }
-        100% {
-            transform: scale(1);
-        }
-    }
+    /* Typography */
+    --text:      #18181B;        /* near-black */
+    --text-2:    #52525B;        /* secondary / muted */
+    --text-3:    #A1A1AA;        /* placeholder */
 
-    /* payment success check springs in */
-    @keyframes successPop {
-        0% {
-            transform: scale(0.2);
-            opacity: 0;
-        }
-        70% {
-            transform: scale(1.15);
-            opacity: 1;
-        }
-        100% {
-            transform: scale(1);
-            opacity: 1;
-        }
-    }
+    /* Brand accent */
+    --brand:     #15803D;        /* forest green */
+    --brand-lt:  #DCFCE7;
+    --brand-on:  #FFFFFF;        /* text on brand bg */
 
-    /* declined card feedback */
-    @keyframes shake {
-        0%, 100% {
-            transform: translateX(0);
-        }
-        25% {
-            transform: translateX(-6px);
-        }
-        75% {
-            transform: translateX(6px);
-        }
-    }
+    /* Status */
+    --amber:     #B45309;
+    --amber-lt:  #FEF3C7;
+    --red:       #B91C1C;
+    --red-lt:    #FEE2E2;
+    --blue:      #1D4ED8;
+    --blue-lt:   #DBEAFE;
 
-    @keyframes rowIn {
-        from {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
+    /* Spacing / radius */
+    --r-sm:  6px;
+    --r-md:  12px;
+    --r-lg:  18px;
+    --r-xl:  24px;
+    --r-full:9999px;
+
+    /* Easing */
+    --spring:    cubic-bezier(0.17, 0.89, 0.32, 1.28);
+    --out:       cubic-bezier(0.22, 1, 0.36, 1);
+    --inout:     cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ─── Base reset ─────────────────────────────────────────────────────────── */
 @layer base {
-    button {
-        cursor: pointer;
-    }
+    html   { background: var(--bg); scroll-behavior: auto; } /* Lenis owns scroll */
+    body   { background: var(--bg); color: var(--text); font-feature-settings: "cv02","cv03","cv04","cv11"; }
+    button { cursor: pointer; }
 
-    /* Visible keyboard focus for every interactive element,
-       including inputs that use `outline-none` */
+    /* Visible keyboard focus — brand green ring, never outline:none */
     :focus-visible {
-        outline: 2px solid #16a34a !important;
-        outline-offset: 2px !important;
-        border-radius: 2px;
+        outline: 2px solid var(--brand) !important;
+        outline-offset: 3px !important;
+        border-radius: var(--r-sm);
     }
 
-    /* Respect the OS "reduce motion" setting: stop the marquee,
-       spinners and hover transitions from animating */
+    /* Respect OS reduce-motion */
     @media (prefers-reduced-motion: reduce) {
-        *,
-        ::before,
-        ::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
+        *, ::before, ::after {
+            animation-duration:        0.01ms !important;
+            animation-iteration-count: 1      !important;
+            transition-duration:       0.01ms !important;
+            scroll-behavior:           auto   !important;
         }
     }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════════════════════════════════════════ */
+@layer components {
+
+    /* Page / section entrance */
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(14px); }
+        to   { opacity:1; transform:translateY(0);    }
+    }
+    @keyframes fadeIn {
+        from { opacity:0; }
+        to   { opacity:1; }
+    }
+    @keyframes scaleIn {
+        from { opacity:0; transform:scale(0.94); }
+        to   { opacity:1; transform:scale(1);    }
+    }
+
+    /* Cart badge pop */
+    @keyframes badgePop {
+        0%   { transform:scale(0.4); }
+        55%  { transform:scale(1.45); }
+        100% { transform:scale(1);   }
+    }
+
+    /* Number odometer */
+    @keyframes oUp {
+        from { transform:translateY(50%);  opacity:0; }
+        to   { transform:translateY(0);    opacity:1; }
+    }
+    @keyframes oDown {
+        from { transform:translateY(-50%); opacity:0; }
+        to   { transform:translateY(0);    opacity:1; }
+    }
+
+    /* Payment states */
+    @keyframes successPop {
+        0%  { transform:scale(0.2); opacity:0; }
+        65% { transform:scale(1.15); opacity:1; }
+        100%{ transform:scale(1);   opacity:1; }
+    }
+    @keyframes shake {
+        0%,100%{ transform:translateX(0); }
+        20%    { transform:translateX(-7px); }
+        40%    { transform:translateX(7px); }
+        60%    { transform:translateX(-4px); }
+        80%    { transform:translateX(4px); }
+    }
+
+    /* Row / card entry */
+    @keyframes rowIn {
+        from { opacity:0; transform:translateY(10px); }
+        to   { opacity:1; transform:translateY(0);    }
+    }
+
+    /* Delete collapse */
+    @keyframes collapse {
+        from { max-height:200px; opacity:1; }
+        to   { max-height:0;     opacity:0; overflow:hidden; }
+    }
+    .item-removing { animation:collapse 300ms var(--inout) forwards; }
+
+    /* Shimmer skeleton */
+    @keyframes shimmer {
+        0%   { background-position:-600px 0; }
+        100% { background-position: 600px 0; }
+    }
+    .skeleton {
+        background: linear-gradient(90deg,#E9E6E1 25%,#F4F2EE 50%,#E9E6E1 75%);
+        background-size:1200px 100%;
+        animation:shimmer 1.3s infinite linear;
+    }
+
+    /* Heart morph */
+    @keyframes heartPop {
+        0%   { transform:scale(1); }
+        30%  { transform:scale(1.4) rotate(-8deg); }
+        65%  { transform:scale(0.88) rotate(4deg); }
+        100% { transform:scale(1) rotate(0); }
+    }
+    .heart-pop { animation:heartPop 380ms var(--spring) forwards; }
+
+    /* Page loader bar */
+    @keyframes loaderBar {
+        0%  { width:0%;   opacity:1; }
+        75% { width:88%;  opacity:1; }
+        100%{ width:100%; opacity:0; }
+    }
+    .page-loader {
+        position:fixed; top:0; left:0;
+        height:2px;
+        background:linear-gradient(90deg,var(--brand),#4ADE80);
+        z-index:9999;
+        animation:loaderBar 600ms var(--out) forwards;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+        0%   { transform:translateX(0%); }
+        100% { transform:translateX(-50%); }
+    }
+
+    /* Spin */
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* Utility animation classes */
+    .fade-up  { animation:fadeUp  360ms var(--out) both; }
+    .fade-in  { animation:fadeIn  280ms var(--out) both; }
+    .scale-in { animation:scaleIn 240ms var(--spring) both; }
+    .row-in   { animation:rowIn   280ms var(--out)  both; }
+
+    /* Button base — squash on press */
+    .gc-btn {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:.4rem;
+        font-weight:500;
+        letter-spacing:-.01em;
+        transition: transform 100ms var(--spring),
+                    background 180ms var(--inout),
+                    box-shadow 180ms var(--inout),
+                    color 180ms var(--inout);
+        will-change:transform;
+    }
+    .gc-btn:active { transform:scale(0.93) scaleY(0.91); }
+
+    /* 3-D tilt card */
+    .tilt-card {
+        --rx:0deg; --ry:0deg;
+        transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+        transition:transform 90ms var(--out);
+        will-change:transform;
+    }
+    .tilt-card:not(:hover) { transition:transform 400ms var(--out); }
+
+    /* Shopping-cart loader (animated cart icon) */
+    @keyframes cartBounce {
+        0%,100%{ transform:translateY(0); }
+        45%    { transform:translateY(-6px); }
+        65%    { transform:translateY(-2px); }
+    }
+    @keyframes wheelSpin {
+        to { transform:rotate(360deg); }
+    }
+    .cart-loader-wrap {
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:12px;
+    }
+    .cart-icon-anim {
+        animation:cartBounce 0.8s var(--spring) infinite;
+    }
+    .cart-wheel {
+        animation:wheelSpin 0.6s linear infinite;
+    }
 }

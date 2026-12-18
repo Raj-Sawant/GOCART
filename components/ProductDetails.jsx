@@ -65,7 +65,11 @@ const ProductDetails = ({ product }) => {
                             </div>
                         )
                     }
-                    <button onClick={() => !cart[productId] ? addToCartHandler() : router.push('/cart')} type="button" className="bg-slate-800 text-white px-10 py-3 text-sm font-medium rounded hover:bg-slate-900 active:scale-95 transition">
+                    <button
+                        onClick={() => !cart[productId] ? addToCartHandler() : router.push('/cart')}
+                        type="button"
+                        className="gc-btn bg-[var(--text)] text-white px-10 py-3 text-sm font-semibold rounded-[var(--r-md)] hover:bg-[var(--brand)] transition-colors duration-150"
+                    >
                         {!cart[productId] ? 'Add to Cart' : 'View Cart'}
                     </button>
                 </div>

@@ -19,11 +19,9 @@ export const ProductCardSkeleton = () => (
 )
 
 export const ProductGridSkeleton = ({ count = 8 }) => (
-    <div aria-label="Loading products" role="status" className="grid grid-cols-2 sm:flex flex-wrap gap-6 xl:gap-12">
+    <div aria-label="Loading products" role="status" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 xl:gap-7">
         {Array.from({ length: count }, (_, i) => (
             <ProductCardSkeleton key={i} />
         ))}
     </div>
 )
-
-export default Skeletons

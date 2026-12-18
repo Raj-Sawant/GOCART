@@ -47,3 +47,7 @@ next-env.d.ts
 
 # ECC-generated IDE harness config (regenerate with: node ECC/scripts/install-apply.js)
 /.claude/
+
+# local env with real credentials — never commit
+.env.local
+.env*.local

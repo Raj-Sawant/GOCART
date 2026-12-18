@@ -9,7 +9,7 @@ export default function PublicLayout({ children }) {
         <>
             <Banner />
             <Navbar />
-            <main id="main-content">{children}</main>
+            <main id="main-content" className="page-enter bg-[var(--bg)]">{children}</main>
             <Footer />
         </>
     );

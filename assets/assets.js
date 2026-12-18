@@ -33,7 +33,7 @@ export const assets = {
     product_img13, product_img14, product_img15, product_img16,
 }
 
-export const categories = ["Audio", "Wearables", "Mobiles & Accessories", "Computers & Accessories", "Smart Home", "Home & Kitchen", "Toys & Games"];
+export const categories = ["Audio", "Wearables", "Mobiles & Accessories", "Computers & Accessories", "Smart Home", "Home & Kitchen", "Beauty & Health", "Sports & Fitness", "Books & Learning", "Toys & Games"];
 
 export const dummyRatingsData = [
     { id: "rat_1", rating: 4, review: "I was a bit skeptical at first, but this product turned out to be even better than I imagined. The quality feels premium, it's easy to use, and it delivers exactly what was promised.", user: { name: 'Aarav Sharma', image: profile_pic1 }, productId: "prod_1", createdAt: 'Sat Jul 19 2025 14:51:25 GMT+0530 (India Standard Time)', updatedAt: 'Sat Jul 19 2025 14:51:25 GMT+0530 (India Standard Time)', product: { name: 'Modern table lamp', category: 'Decoration', id: 'prod_1' } },
@@ -128,6 +128,26 @@ export const productDummyData = [
 
     // ── Toys & Games ────────────────────────────────────────────────────
     makeProduct("prod_20", "Kids smartwatch with GPS tracker", "4G SIM, live location, geofencing alerts, SOS button, school-day battery.", 2499, 1599, [product_img3], "Toys & Games", 2, daysAgo(21)),
+
+    // ── Beauty & Health ──────────────────────────────────────────────────
+    makeProduct("prod_31", "Philips hair dryer 1800W", "Advanced ionisation reduces frizz by 50%, two heat/speed settings and a concentrator nozzle. Foldable handle for travel.", 2995, 1799, [product_img1], "Beauty & Health", 2, daysAgo(43)),
+    makeProduct("prod_32", "Electric toothbrush with 5 modes", "5 cleaning modes, 32,000 strokes per minute, 2-minute timer and a USB travel case. Replacement head included.", 3999, 2499, [product_img2], "Beauty & Health", 2, daysAgo(45)),
+
+    // ── Sports & Fitness ─────────────────────────────────────────────────
+    makeProduct("prod_33", "Resistance bands set (5 levels)", "Latex resistance bands from 5 kg to 36 kg. Includes carry bag and exercise guide card.", 999, 549, [product_img3], "Sports & Fitness", 2, daysAgo(47)),
+    makeProduct("prod_34", "Skipping rope with counter", "Ball-bearing handles, adjustable cable length, digital rep counter and calorie display.", 1299, 749, [product_img4], "Sports & Fitness", 2, daysAgo(49)),
+
+    // ── Books & Learning ──────────────────────────────────────────────────
+    makeProduct("prod_35", "Drawing tablet A5 8192-level pressure", "A5 active area, 8192-level pen pressure, battery-free stylus and drivers for Windows and macOS.", 4999, 3299, [product_img7], "Books & Learning", 2, daysAgo(51)),
+    makeProduct("prod_36", "Kindle Paperwhite 11th Gen", "6.8-inch 300ppi glare-free display, 10-week battery, adjustable warm light and waterproof body.", 13999, 10999, [product_img10], "Books & Learning", 4, daysAgo(53)),
+
+    // ── Computers & Accessories (more) ───────────────────────────────────
+    makeProduct("prod_37", "Logitech MX Master 3S mouse", "8K DPI MagSpeed scroll wheel, Logi Bolt USB, works on glass, 70-day battery life.", 8995, 6999, [product_img11], "Computers & Accessories", 4, daysAgo(55)),
+    makeProduct("prod_38", "USB-C hub 7-in-1 aluminium", "HDMI 4K 60Hz, 100W PD, 2xUSB-A 3.0, SD and microSD slots, all in an aluminium shell.", 2499, 1599, [product_img14], "Computers & Accessories", 2, daysAgo(57)),
+
+    // ── Home & Kitchen (more) ─────────────────────────────────────────────
+    makeProduct("prod_39", "Air purifier HEPA H13", "Covers 20m2, three fan speeds, real-time PM2.5 display, sleep mode and filter life indicator.", 8999, 5999, [product_img12], "Home & Kitchen", 2, daysAgo(59)),
+    makeProduct("prod_40", "Insulated stainless bottle 1L", "Double-wall vacuum insulation, cold 24h hot 12h, leak-proof cap, BPA-free.", 1499, 849, [product_img1], "Home & Kitchen", 2, daysAgo(61)),
 ];
 
 export const ourSpecsData = [

@@ -7,6 +7,7 @@ import { hydrateUser } from '../lib/features/user/userSlice'
 import { hydrateWishlist } from '../lib/features/wishlist/wishlistSlice'
 import { setProduct } from '../lib/features/product/productSlice'
 import { productDummyData } from '@/assets/assets'
+import AppLoader from '@/components/AppLoader'
 
 const STORAGE_KEY = 'gocart_state_v1'
 
@@ -35,7 +36,7 @@ export default function StoreProvider({ children }) {
     // skeleton loaders on the storefront while data "arrives"
     const catalogTimer = setTimeout(() => {
       store.dispatch(setProduct(productDummyData))
-    }, 900)
+    }, 300)  // fast — just enough to show 1 frame of skeleton
 
     // Persist the slices a returning shopper cares about
     const unsubscribe = store.subscribe(() => {
@@ -57,5 +58,11 @@ export default function StoreProvider({ children }) {
     }
   }, [])
 
-  return <Provider store={storeRef.current}>{children}</Provider>
+  return (
+    <Provider store={storeRef.current}>
+      <AppLoader>
+        {children}
+      </AppLoader>
+    </Provider>
+  )
 }

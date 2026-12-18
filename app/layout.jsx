@@ -1,13 +1,16 @@
 import { Outfit } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import StoreProvider from "@/app/StoreProvider";
+import PageProgress from "@/components/PageProgress";
+import SmoothScroll from "@/components/SmoothScroll";
+import AuthProvider from "@/components/AuthProvider";
 import "./globals.css";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata = {
-    title: "GoCart. - Shop smarter",
-    description: "GoCart. - Shop smarter",
+    title: "GoCart. — Shop smarter",
+    description: "GoCart — your destination for gadgets and home essentials.",
 };
 
 export default function RootLayout({ children }) {
@@ -21,8 +24,25 @@ export default function RootLayout({ children }) {
                     Skip to content
                 </a>
                 <StoreProvider>
-                    <Toaster position="top-right" toastOptions={{ ariaLive: 'polite' }} />
-                    {children}
+                    <AuthProvider>
+                        <SmoothScroll>
+                            <PageProgress />
+                            <Toaster
+                                position="top-right"
+                                toastOptions={{
+                                    ariaLive: 'polite',
+                                    style: {
+                                        borderRadius: '10px',
+                                        background: '#18181B',
+                                        color: '#fff',
+                                        fontSize: '13px',
+                                        padding: '10px 14px',
+                                    },
+                                }}
+                            />
+                            {children}
+                        </SmoothScroll>
+                    </AuthProvider>
                 </StoreProvider>
             </body>
         </html>
