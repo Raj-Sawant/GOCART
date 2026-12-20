@@ -163,12 +163,12 @@ export default function LoginModal({ setShowLoginModal }) {
             aria-label="Sign in to GoCart"
             onKeyDown={e => e.key === 'Escape' && setShowLoginModal(false)}
             onClick={() => setShowLoginModal(false)}
-            className="fixed inset-0 z-[300] flex items-center justify-center bg-black/50 backdrop-blur-sm px-4"
+            className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-8"
             style={{ animation: 'fadeIn 0.15s var(--out) both' }}
         >
             <div
                 onClick={e => e.stopPropagation()}
-                className="relative bg-[var(--surface)] w-full max-w-sm rounded-[var(--r-xl)] shadow-2xl overflow-hidden"
+                className="relative bg-[var(--surface)] w-full max-w-sm rounded-[var(--r-xl)] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain"
                 style={{ animation: 'fadeUp 0.2s var(--out) both' }}
             >
                 {/* Close */}
@@ -181,6 +181,26 @@ export default function LoginModal({ setShowLoginModal }) {
                 >
                     <X size={18} aria-hidden="true" />
                 </button>
+
+                {/* Supabase setup notice — shown when credentials are not configured */}
+                {!isSupabaseConfigured && (
+                    <div className="mx-6 mt-6 mb-0 p-3.5 bg-amber-50 border border-amber-200 rounded-[var(--r-md)] text-xs text-amber-800">
+                        <p className="font-semibold mb-1">Auth is running in demo mode</p>
+                        <p className="leading-relaxed">
+                            To enable real login, add these two lines to <code className="bg-amber-100 px-1 rounded font-mono">.env.local</code>:
+                        </p>
+                        <pre className="mt-2 bg-amber-100 rounded p-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap break-all">
+{`NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...`}</pre>
+                        <p className="mt-1.5 text-amber-700">
+                            Get these from{' '}
+                            <a href="https://supabase.com/dashboard" target="_blank" rel="noreferrer" className="underline font-medium">
+                                supabase.com/dashboard
+                            </a>
+                            {' '}→ your project → Settings → API.
+                        </p>
+                    </div>
+                )}
 
                 {/* Header */}
                 <div className="px-6 pt-6 pb-4 border-b border-[var(--border)]">

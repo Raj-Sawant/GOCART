@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Green rounded square background -->
+  <rect width="32" height="32" rx="8" fill="#15803D"/>
+  <!-- Cart body -->
+  <path d="M5 8h3l4 11h10l3-9H11" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Handle -->
+  <path d="M3 5h2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left wheel -->
+  <circle cx="13" cy="22" r="1.8" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Right wheel -->
+  <circle cx="21" cy="22" r="1.8" stroke="#ffffff" stroke-width="1.8"/>
+</svg>

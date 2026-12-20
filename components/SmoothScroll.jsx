@@ -15,12 +15,11 @@ import Lenis from 'lenis'
 export default function SmoothScroll({ children }) {
     useEffect(() => {
         const lenis = new Lenis({
-            duration:    0.9,                                    // slightly snappier
-            easing:      t => 1 - Math.pow(1 - t, 4),          // ease-out-quart
+            duration:    0.7,                                    // snappy without feeling abrupt
+            easing:      t => 1 - Math.pow(1 - t, 4),
             smoothWheel: true,
             syncTouch:   false,
             overscroll:  false,
-            // Don't intercept scroll events inside modals / overlays
             prevent: node =>
                 node.closest('[role="dialog"]') !== null ||
                 node.closest('.no-lenis') !== null,

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { assets } from "@/assets/assets";
+import happyStore from "@/assets/happy_store.webp";
 
 export const metadata = {
     title: "GoCart. - About",
@@ -22,7 +22,7 @@ export default function AboutPage() {
                         </p>
                         <Link href="/shop" className="inline-block bg-slate-800 text-white text-sm px-7 py-3 rounded-md hover:bg-slate-900 mt-8 transition">Browse the catalog</Link>
                     </div>
-                    <Image src={assets.happy_store} alt="A GoCart partner store" className="flex-1 w-full md:max-w-sm rounded-2xl object-cover" width={400} height={300} />
+                    <Image src={happyStore} alt="A GoCart partner store" className="flex-1 w-full md:max-w-sm rounded-2xl object-cover max-h-72 md:max-h-80" width={400} height={300} />
                 </div>
 
                 <div className='grid sm:grid-cols-3 gap-6 text-sm'>

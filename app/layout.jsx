@@ -9,8 +9,13 @@ import "./globals.css";
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata = {
-    title: "GoCart. — Shop smarter",
+    title: "GoCart",
     description: "GoCart — your destination for gadgets and home essentials.",
+    icons: {
+        icon: '/icon.svg',
+        shortcut: '/icon.svg',
+        apple: '/icon.svg',
+    },
 };
 
 export default function RootLayout({ children }) {

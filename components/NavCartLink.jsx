@@ -7,11 +7,10 @@ import CartLoader from './CartLoader'
  * NavCartLink — shows the cart animation briefly before navigating.
  * Prefetches the target route on mount so navigation is instant.
  */
-export default function NavCartLink({ href, children, className = '', ariaLabel }) {
+export default function NavCartLink({ href, children, className = '', ariaLabel, onClick }) {
     const router = useRouter()
     const [loading, setLoading] = useState(false)
 
-    // Prefetch the route so it's ready before the user clicks
     useEffect(() => {
         router.prefetch(href)
     }, [href, router])
@@ -19,11 +18,12 @@ export default function NavCartLink({ href, children, className = '', ariaLabel 
     const handleClick = (e) => {
         e.preventDefault()
         if (loading) return
+        onClick?.()          // close mobile drawer if passed
         setLoading(true)
         setTimeout(() => {
             setLoading(false)
             router.push(href)
-        }, 200)   // just long enough to see the animation — not felt as lag
+        }, 200)
     }
 
     return (

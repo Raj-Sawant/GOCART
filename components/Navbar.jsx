@@ -4,8 +4,6 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import LoginModal from "./LoginModal"
-import NavCartLink from "./NavCartLink"
 import { logoutUser } from "@/lib/features/user/userSlice"
 import { createClient } from "@/lib/supabase/client"
 
@@ -27,32 +25,29 @@ export default function Navbar() {
     const router   = useRouter()
     const dispatch = useDispatch()
 
-    const [search, setSearch]           = useState('')
-    const [showLoginModal, setLogin]    = useState(false)
-    const [menuOpen, setMenuOpen]       = useState(false)
-    const [badgeAnim, setBadgeAnim]     = useState(false)
+    const [search, setSearch]     = useState('')
+    const [menuOpen, setMenuOpen] = useState(false)
+    const [badgeAnim, setBadge]   = useState(false)
 
-    const cartCount    = useSelector(s => s.cart.total)
-    const wishlistCount= useSelector(s => s.wishlist.ids.length)
-    const user         = useSelector(s => s.user.user)
-    const isPlusMember = useSelector(s => s.user.isPlusMember)
-    const prevCount    = useRef(cartCount)
+    const cartCount     = useSelector(s => s.cart.total)
+    const wishlistCount = useSelector(s => s.wishlist.ids.length)
+    const user          = useSelector(s => s.user.user)
+    const isPlusMember  = useSelector(s => s.user.isPlusMember)
+    const prevCount     = useRef(cartCount)
 
-    // Pop badge when cart grows OR when tab becomes visible
     useEffect(() => {
         if (cartCount > prevCount.current) {
-            setBadgeAnim(false)
-            requestAnimationFrame(() => requestAnimationFrame(() => setBadgeAnim(true)))
+            setBadge(false)
+            requestAnimationFrame(() => requestAnimationFrame(() => setBadge(true)))
         }
         prevCount.current = cartCount
     }, [cartCount])
 
-    // Re-trigger badge pop when user switches back to this tab
     useEffect(() => {
         const onVisible = () => {
             if (document.visibilityState === 'visible' && cartCount > 0) {
-                setBadgeAnim(false)
-                requestAnimationFrame(() => requestAnimationFrame(() => setBadgeAnim(true)))
+                setBadge(false)
+                requestAnimationFrame(() => requestAnimationFrame(() => setBadge(true)))
             }
         }
         document.addEventListener('visibilitychange', onVisible)
@@ -66,7 +61,7 @@ export default function Navbar() {
         router.push('/')
     }
 
-    const submit = (e) => {
+    const submitSearch = (e) => {
         e.preventDefault()
         if (!search.trim()) return
         setMenuOpen(false)
@@ -77,8 +72,11 @@ export default function Navbar() {
         <span
             aria-hidden="true"
             className="absolute -top-1.5 -right-1 text-[8px] font-bold text-white min-w-[15px] h-[15px] flex items-center justify-center rounded-full px-0.5 tabular-nums"
-            style={{ background: color, ...(badgeAnim ? { animation: 'badgePop 0.3s var(--spring) forwards' } : {}) }}
-            onAnimationEnd={() => setBadgeAnim(false)}
+            style={{
+                background: color,
+                ...(badgeAnim ? { animation: 'badgePop 0.3s var(--spring) forwards' } : {}),
+            }}
+            onAnimationEnd={() => setBadge(false)}
         >
             {count}
         </span>
@@ -86,8 +84,6 @@ export default function Navbar() {
 
     return (
         <nav aria-label="Main" className="sticky top-0 z-40 bg-[var(--surface)]/95 backdrop-blur-sm border-b border-[var(--border)]">
-            {showLoginModal && <LoginModal setShowLoginModal={setLogin} />}
-
             <div className="mx-4 sm:mx-6">
                 <div className="flex items-center justify-between max-w-7xl mx-auto h-14 sm:h-16">
 
@@ -97,21 +93,22 @@ export default function Navbar() {
                             <span className="text-[var(--brand)]">go</span>cart<span className="text-[var(--brand)]">.</span>
                         </span>
                         {isPlusMember && (
-                            <span className="absolute text-[8px] font-bold -top-0.5 -right-9 px-2 py-0.5 rounded-full text-[var(--brand-on)] bg-[var(--brand)] tracking-widest uppercase">
-                                plus
-                            </span>
+                            <span className="absolute text-[8px] font-bold -top-0.5 -right-9 px-2 py-0.5 rounded-full text-[var(--brand-on)] bg-[var(--brand)] tracking-widest uppercase">plus</span>
                         )}
                     </Link>
 
-                    {/* Desktop */}
+                    {/* Desktop nav */}
                     <div className="hidden sm:flex items-center gap-5 lg:gap-6 text-sm text-[var(--text-2)]">
                         {NAV_LINKS.map(l => (
-                            <Link key={l.href} href={l.href} className="hover:text-[var(--text)] transition-colors duration-150">{l.label}</Link>
+                            <Link key={l.href} href={l.href} prefetch={true}
+                                className="hover:text-[var(--text)] transition-colors duration-150">
+                                {l.label}
+                            </Link>
                         ))}
 
-                        <form onSubmit={submit} role="search" aria-label="Products"
-                            className="hidden xl:flex items-center w-48 gap-2 bg-[var(--surface-2)] border border-[var(--border)] px-3.5 py-2 rounded-full"
-                        >
+                        {/* Search */}
+                        <form onSubmit={submitSearch} role="search" aria-label="Products"
+                            className="hidden xl:flex items-center w-48 gap-2 bg-[var(--surface-2)] border border-[var(--border)] px-3.5 py-2 rounded-full">
                             <Search size={13} className="text-[var(--text-3)] shrink-0" aria-hidden="true" />
                             <input
                                 aria-label="Search products"
@@ -121,55 +118,66 @@ export default function Navbar() {
                             />
                         </form>
 
-                        <NavCartLink href="/wishlist" ariaLabel={`Wishlist, ${wishlistCount} saved`} className="text-[var(--text-2)] hover:text-[var(--red)] transition-colors duration-150">
+                        {/* Wishlist */}
+                        <Link href="/wishlist" prefetch={true} aria-label={`Wishlist, ${wishlistCount} saved`}
+                            className="relative text-[var(--text-2)] hover:text-[var(--red)] transition-colors duration-150">
                             <Heart size={18} aria-hidden="true" />
                             {badge(wishlistCount, 'var(--red)')}
-                        </NavCartLink>
+                        </Link>
 
-                        <NavCartLink href="/cart" ariaLabel={`Cart, ${cartCount} items`} className="flex items-center gap-1.5 text-[var(--text-2)] hover:text-[var(--text)] transition-colors duration-150">
+                        {/* Cart */}
+                        <Link href="/cart" prefetch={true} aria-label={`Cart, ${cartCount} items`}
+                            className="relative flex items-center gap-1.5 text-[var(--text-2)] hover:text-[var(--text)] transition-colors duration-150">
                             <ShoppingCart size={18} aria-hidden="true" />
                             <span>Cart</span>
                             {badge(cartCount)}
-                        </NavCartLink>
+                        </Link>
 
+                        {/* Auth */}
                         {user ? (
                             <div className="flex items-center gap-3">
-                                <span className="text-[var(--text-2)] max-w-20 truncate text-[13px]">Hi, {user.name.split(' ')[0]}</span>
+                                <span className="text-[var(--text-2)] max-w-20 truncate text-[13px]">
+                                    Hi, {user.name.split(' ')[0]}
+                                </span>
                                 <button onClick={handleLogout} type="button"
                                     className="gc-btn text-[13px] px-4 py-1.5 rounded-full border border-[var(--border)] text-[var(--text-2)] hover:border-[var(--text)] hover:text-[var(--text)] transition-colors">
                                     Logout
-                                </button>                            </div>
+                                </button>
+                            </div>
                         ) : (
-                            <button onClick={() => setLogin(true)} type="button"
+                            <Link href="/login"
                                 className="gc-btn text-[13px] px-5 py-2 bg-[var(--text)] text-white rounded-full hover:bg-[var(--brand)] transition-colors duration-200">
                                 Login
-                            </button>
+                            </Link>
                         )}
                     </div>
 
                     {/* Mobile icons */}
                     <div className="sm:hidden flex items-center gap-4">
-                        <NavCartLink href="/wishlist" ariaLabel={`Wishlist, ${wishlistCount} saved`} className="text-[var(--text-2)]">
+                        <Link href="/wishlist" prefetch={true} aria-label={`Wishlist, ${wishlistCount} saved`}
+                            className="relative text-[var(--text-2)]">
                             <Heart size={19} aria-hidden="true" />
                             {badge(wishlistCount, 'var(--red)')}
-                        </NavCartLink>
-                        <NavCartLink href="/cart" ariaLabel={`Cart, ${cartCount} items`} className="text-[var(--text-2)]">
+                        </Link>
+                        <Link href="/cart" prefetch={true} aria-label={`Cart, ${cartCount} items`}
+                            className="relative text-[var(--text-2)]">
                             <ShoppingCart size={19} aria-hidden="true" />
                             {badge(cartCount)}
-                        </NavCartLink>
+                        </Link>
                         {user ? (
                             <button onClick={handleLogout} type="button"
                                 className="text-[13px] px-3.5 py-1.5 border border-[var(--border)] text-[var(--text-2)] rounded-full">
                                 Logout
                             </button>
                         ) : (
-                            <button onClick={() => setLogin(true)} type="button"
+                            <Link href="/login"
                                 className="text-[13px] px-4 py-1.5 bg-[var(--text)] text-white rounded-full">
                                 Login
-                            </button>
+                            </Link>
                         )}
                         <button onClick={() => setMenuOpen(o => !o)} type="button"
-                            aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={menuOpen}
+                            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                             className="text-[var(--text-2)] p-1 -mr-1">
                             {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
                         </button>
@@ -181,7 +189,7 @@ export default function Navbar() {
             {menuOpen && (
                 <div className="sm:hidden absolute left-0 right-0 top-full bg-[var(--surface)] border-b border-[var(--border)] shadow-lg px-5 py-4 flex flex-col gap-0.5"
                     style={{ animation: 'fadeUp 0.18s var(--out) both' }}>
-                    <form onSubmit={submit} role="search" aria-label="Products"
+                    <form onSubmit={submitSearch} role="search" aria-label="Products"
                         className="flex items-center gap-2 bg-[var(--surface-2)] border border-[var(--border)] px-4 py-2.5 rounded-full mb-3">
                         <Search size={13} className="text-[var(--text-3)] shrink-0" aria-hidden="true" />
                         <input
@@ -192,11 +200,17 @@ export default function Navbar() {
                         />
                     </form>
                     {MOBILE_LINKS.map(l => (
-                        <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
+                        <Link key={l.href} href={l.href} prefetch={true} onClick={() => setMenuOpen(false)}
                             className="text-sm text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] rounded-[var(--r-sm)] px-3 py-2.5 transition-colors">
                             {l.label}
                         </Link>
                     ))}
+                    {!user && (
+                        <Link href="/login" onClick={() => setMenuOpen(false)}
+                            className="mt-2 text-sm font-semibold text-[var(--brand-on)] bg-[var(--text)] hover:bg-[var(--brand)] rounded-[var(--r-sm)] px-3 py-2.5 text-center transition-colors">
+                            Login / Sign up
+                        </Link>
+                    )}
                 </div>
             )}
         </nav>

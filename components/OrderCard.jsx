@@ -1,11 +1,9 @@
 'use client'
 import Image from "next/image"
-import { useState } from "react"
 import { useSelector } from "react-redux"
-import { Calendar, MapPin, RotateCcw, Package, Truck, CheckCircle, Clock } from "lucide-react"
+import { Calendar, MapPin, RotateCcw, Package, Truck, CheckCircle, Clock, Star } from "lucide-react"
 import Rating from "./Rating"
-import RatingModal from "./RatingModal"
-import SupportRequestModal from "./SupportRequestModal"
+import { useRouter } from "next/navigation"
 
 /* Expected delivery: 3–5 business days from order placement */
 function businessDaysLater(isoDate, days) {
@@ -31,9 +29,7 @@ const STATUS_META = {
 
 export default function OrderCard({ order }) {
     const currency = process.env.NEXT_PUBLIC_CURRENCY_SYMBOL || '₹'
-
-    const [ratingModal,  setRatingModal]  = useState(null)
-    const [requestModal, setRequestModal] = useState(null)
+    const router   = useRouter()
 
     const { ratings }  = useSelector(s => s.rating)
     const requests     = useSelector(s => s.supportRequest.list)
@@ -144,35 +140,27 @@ export default function OrderCard({ order }) {
                                     myRating ? (
                                         <div className="flex flex-col items-start gap-1">
                                             <Rating value={myRating.rating} />
-                                            {/* Return / exchange if no request yet */}
                                             {!request && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setRequestModal(item)}
-                                                    className="flex items-center gap-1 text-[11px] text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
-                                                >
-                                                    <RotateCcw size={11} aria-hidden="true" />
-                                                    Return / Exchange
+                                                <button type="button"
+                                                    onClick={() => router.push(`/return-exchange?orderId=${order.id}&productId=${item.product.id}`)}
+                                                    className="flex items-center gap-1 text-[11px] text-[var(--text-2)] hover:text-[var(--text)] transition-colors">
+                                                    <RotateCcw size={11} aria-hidden="true" /> Return / Exchange
                                                 </button>
                                             )}
                                         </div>
                                     ) : (
                                         <div className="flex flex-col items-start gap-1.5">
                                             <button
-                                                onClick={() => setRatingModal({ orderId: order.id, productId: item.product.id, productName: item.product.name })}
+                                                onClick={() => router.push(`/rate-product?orderId=${order.id}&productId=${item.product.id}`)}
                                                 type="button"
-                                                className="text-[12px] font-semibold text-[var(--brand)] hover:underline transition"
-                                            >
+                                                className="text-[12px] font-semibold text-[var(--brand)] hover:underline transition">
                                                 Rate product
                                             </button>
                                             {!request && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setRequestModal(item)}
-                                                    className="flex items-center gap-1 text-[11px] text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
-                                                >
-                                                    <RotateCcw size={11} aria-hidden="true" />
-                                                    Return / Exchange
+                                                <button type="button"
+                                                    onClick={() => router.push(`/return-exchange?orderId=${order.id}&productId=${item.product.id}`)}
+                                                    className="flex items-center gap-1 text-[11px] text-[var(--text-2)] hover:text-[var(--text)] transition-colors">
+                                                    <RotateCcw size={11} aria-hidden="true" /> Return / Exchange
                                                 </button>
                                             )}
                                         </div>
@@ -211,8 +199,7 @@ export default function OrderCard({ order }) {
                 </p>
             </div>
 
-            {ratingModal  && <RatingModal ratingModal={ratingModal} setRatingModal={setRatingModal} />}
-            {requestModal && <SupportRequestModal order={order} item={requestModal} setShowRequestModal={setRequestModal} />}
+            {/* no modals — navigation handled by router.push above */}
         </div>
     )
 }

@@ -1,31 +1,69 @@
 'use client'
 import React from 'react'
-import toast from 'react-hot-toast';
+import toast from 'react-hot-toast'
+import { X, Tag } from 'lucide-react'
 
 export default function Banner() {
-
-    const [isOpen, setIsOpen] = React.useState(true);
+    const [isOpen, setIsOpen] = React.useState(true)
+    const [expanded, setExpanded] = React.useState(false)
 
     const handleClaim = () => {
-        setIsOpen(false);
-        toast.success('Coupon copied to clipboard!');
-        navigator.clipboard.writeText('NEW20');
-    };
+        navigator.clipboard.writeText('NEW20')
+        toast.success('Coupon NEW20 copied!')
+        setIsOpen(false)
+    }
 
-    return isOpen && (
-        <div className="w-full px-6 py-1 font-medium text-sm text-white text-center bg-gradient-to-r from-violet-500 via-[#9938CA] to-[#E0724A]">
-            <div className='flex items-center justify-between max-w-7xl  mx-auto'>
-                <p>Get 20% OFF on Your First Order!</p>
-                <div className="flex items-center space-x-6">
-                    <button onClick={handleClaim} type="button" className="font-normal text-gray-800 bg-white px-7 py-2 rounded-full max-sm:hidden">Claim Offer</button>
-                    <button onClick={() => setIsOpen(false)} type="button" aria-label="Dismiss offer" className="font-normal text-gray-800 py-2 rounded-full">
-                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect y="12.532" width="17.498" height="2.1" rx="1.05" transform="rotate(-45.74 0 12.532)" fill="#fff" />
-                            <rect x="12.533" y="13.915" width="17.498" height="2.1" rx="1.05" transform="rotate(-135.74 12.533 13.915)" fill="#fff" />
-                        </svg>
+    if (!isOpen) return null
+
+    return (
+        <div
+            className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2"
+            style={{ animation: 'fadeUp 0.3s var(--out) both' }}
+        >
+            {/* Expanded card */}
+            {expanded && (
+                <div
+                    className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--r-xl)] shadow-2xl p-5 w-72"
+                    style={{ animation: 'scaleIn 0.2s var(--spring) both' }}
+                >
+                    <div className="flex items-start justify-between mb-3">
+                        <div>
+                            <p className="text-sm font-bold text-[var(--text)]">First order offer</p>
+                            <p className="text-xs text-[var(--text-2)] mt-0.5">Use code at checkout</p>
+                        </div>
+                        <button onClick={() => setIsOpen(false)} type="button" aria-label="Dismiss offer"
+                            className="text-[var(--text-3)] hover:text-[var(--text)] p-1 -mt-0.5">
+                            <X size={16} aria-hidden="true" />
+                        </button>
+                    </div>
+
+                    <div className="flex items-center justify-between bg-[var(--brand-lt)] border border-green-200 rounded-[var(--r-md)] px-4 py-3 mb-4">
+                        <span className="text-lg font-bold tracking-widest text-[var(--brand)]">NEW20</span>
+                        <span className="text-xs font-semibold text-[var(--brand)] bg-green-100 px-2 py-1 rounded-full">20% OFF</span>
+                    </div>
+
+                    <p className="text-xs text-[var(--text-3)] mb-3 leading-relaxed">
+                        Get 20% off your first order. Valid on all categories. No minimum order value.
+                    </p>
+
+                    <button onClick={handleClaim} type="button"
+                        className="gc-btn w-full py-2.5 rounded-[var(--r-md)] bg-[var(--text)] text-white text-sm font-semibold hover:bg-[var(--brand)] transition-colors">
+                        Copy code and apply
                     </button>
                 </div>
-            </div>
+            )}
+
+            {/* Floating pill button */}
+            <button
+                onClick={() => setExpanded(o => !o)}
+                type="button"
+                aria-label="View first order discount"
+                aria-expanded={expanded}
+                className="gc-btn flex items-center gap-2 bg-gradient-to-r from-violet-600 to-purple-700 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-150"
+            >
+                <Tag size={14} aria-hidden="true" />
+                20% OFF — New user
+            </button>
         </div>
-    );
-};
+    )
+}
